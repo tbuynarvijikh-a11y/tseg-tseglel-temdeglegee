@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Цэг цэглэлийн үүрэг — Монгол хэлний цахим хичээл</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #1c1915;
+      line-height: 1.6;
+      min-height: 100vh;
+      background-color: #162842;
+      background-image:
+        linear-gradient(135deg, rgba(22, 40, 66, 0.94), rgba(33, 64, 102, 0.92)),
+        repeating-linear-gradient(45deg, rgba(242, 183, 5, 0.14) 0 2px, transparent 2px 22px),
+        repeating-linear-gradient(-45deg, rgba(25, 169, 169, 0.14) 0 2px, transparent 2px 22px);
+      padding: 20px 14px 60px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .box {
+      background: #fffdf7;
+      border: 2px solid #eab308;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .hero-box {
+      background: #102036;
+      color: #fffaf0;
+      border: 2px solid #eab308;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    h1 { font-size: 26px; margin: 8px 0; color: #ffffff; }
+    h2 { font-size: 20px; color: #102036; margin-bottom: 12px; border-bottom: 2px solid #eab308; padding-bottom: 6px; }
+    h3 { font-size: 16px; color: #b91c1c; margin-bottom: 6px; }
+
+    .btn {
+      background: #0d9488;
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-gold {
+      background: #eab308;
+      color: #102036;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-green {
+      background: #15803d;
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .row-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .mini-card {
+      background: #ffffff;
+      border: 1px solid #d6c28b;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .ex-box {
+      background: #ecfeff;
+      border: 1px solid #0d9488;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: bold;
+      color: #102036;
+      margin: 10px 0;
+    }
+
+    .hl { background: #fef08a; color: #b91c1c; padding: 1px 5px; border-radius: 4px; }
+
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #faf5e8;
+      border: 1px solid #cbb67c;
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-top: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .opt-btn.ok { background: #dcfce7; border-color: #15803d; font-weight: bold; }
+    .opt-btn.no { background: #fee2e2; border-color: #b91c1c; }
+
+    input, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #bfa76a;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #ffffff;
+      color: #1c1915;
+    }
+
+    .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .stat { background: #fef3c7; border: 1px solid #d97706; padding: 7px 12px; border-radius: 8px; font-weight: bold; font-size: 14px; }
+
+    .table-wrap { overflow-x: auto; max-height: 380px; border: 1px solid #cbb67c; border-radius: 8px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { background: #102036; color: #fff; padding: 9px; text-align: left; position: sticky; top: 0; }
+    td { padding: 8px 9px; border-bottom: 1px solid #eee3c4; }
+
+    .st-btn { padding: 4px 8px; border-radius: 6px; border: 1px solid #aaa; background: #f3f4f6; font-size: 12px; font-weight: bold; cursor: pointer; margin-right: 4px; }
+    .st-present { background: #15803d; color: #fff; border-color: #15803d; }
+    .st-late { background: #eab308; color: #102036; border-color: #eab308; }
+    .st-absent { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+
+    #teacherEditor { display: none; border: 2px solid #b91c1c; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span style="background:#1e3a5f; color:#fde047; padding:4px 12px; border-radius:999px; font-size:13px; font-weight:bold;">
+          Монгол хэлний цахим хичээл
+        </span>
+        <button class="btn-gold" id="openTeacherBtn">Багшийн горим (Хичээл нэмэх / засах)</button>
+      </div>
+      <h1 id="titleOut">Цэг цэглэлийн үүрэг</h1>
+      <p id="subOut" style="color:#f5ebd6; font-size:15px;">
+        Цэг тэмдэг болон олон цэгийн (...) утга, үүргийг тодорхойлолт, жишээ, сорилтоор судалж, ирц бүртгэх хичээл.
+      </p>
+      <div id="lessonListBtns" class="row-btns" style="margin-top:12px; margin-bottom:0;"></div>
+    </div>
+
+    <div class="row-btns">
+      <button class="btn" onclick="jumpTo('sec1')">1. Тодорхойлолт</button>
+      <button class="btn" onclick="jumpTo('sec2')">2. Жишээ</button>
+      <button class="btn" onclick="jumpTo('sec3')">3. Сорилт</button>
+      <button class="btn" onclick="jumpTo('sec4')">4. QR ба Эх сурвалж</button>
+      <button class="btn" onclick="jumpTo('sec5')">5. Ирц (23 сурагч)</button>
+    </div>
+
+    <!-- Багшийн засварлах хэсэг -->
+    <div class="box" id="teacherEditor">
+      <h2>Багшийн горим — Өөрчлөх ба шинэ хичээл нэмэх</h2>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label style="font-weight:bold; display:block; margin-bottom:4px;">Хичээлийн гарчиг:</label>
+          <input type="text" id="inTitle" />
+        </div>
+        <div>
+          <label style="font-weight:bold; display:block; margin-bottom:4px;">Сурагчдын линк:</label>
+          <input type="text" id="inLink" />
+        </div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label style="font-weight:bold; display:block; margin-bottom:4px;">Тодорхойлолт:</label>
+        <textarea id="inDef" rows="3"></textarea>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="font-weight:bold; display:block; margin-bottom:4px;">Шинэ дүрэм нэмэх (Гарчиг | Тайлбар | Жишээ):</label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="inRule" placeholder="Жнь: Зураасны үүрэг | Санаа зааглана | Хэлэх нь — хийх." style="flex:1; min-width:220px;" />
+          <button class="btn" id="btnAddRule">+ Дүрэм нэмэх</button>
+        </div>
+      </div>
+      <div class="row-btns" style="margin-bottom:0;">
+        <button class="btn-green" id="btnSaveLesson">Одоогийн хичээлд хадгалах</button>
+        <button class="btn" id="btnNewLesson">Шинэ хичээл нэмэх</button>
+        <button class="btn-gold" id="btnResetAll">Анхны төлөвт буцаах</button>
+      </div>
+    </div>
+
+    <!-- 1. Тодорхойлолт -->
+    <div class="box" id="sec1">
+      <h2>1. Тодорхойлолт ба үндсэн үүрэг</h2>
+      <div id="defOut" style="background:#fef3c7; border-left:5px solid #b91c1c; padding:12px; border-radius:8px; margin-bottom:12px;"></div>
+      <div class="grid-2" id="rulesOut"></div>
+    </div>
+
+    <!-- 2. Жишээ -->
+    <div class="box" id="sec2">
+      <h2>2. Жишээ шинжилгээ</h2>
+      <div class="row-btns" id="exBtnsOut"></div>
+      <div class="ex-box" id="exSentOut"></div>
+      <p id="exDescOut"></p>
+    </div>
+
+    <!-- 3. Сорилт -->
+    <div class="box" id="sec3">
+      <h2>3. Мэдлэг бататгах сорилт</h2>
+      <div id="quizOut"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:12px;">
+        <strong id="scoreOut" style="font-size:16px;">Оноо: 0 / 3</strong>
+        <button class="btn" id="btnRetryQuiz">Сорилтыг дахин эхлүүлэх</button>
+      </div>
+    </div>
+
+    <!-- 4. QR ба Эх сурвалж -->
+    <div class="box" id="sec4">
+      <h2>4. Хичээлд орох QR холбоос ба Эх сурвалж (E-Content)</h2>
+      <div class="grid-2">
+        <div class="mini-card" style="text-align:center;">
+          <h3>Сурагчид нэвтрэх холбоос ба QR</h3>
+          <canvas id="qrOut" width="140" height="140" style="border:2px solid #102036; border-radius:8px; margin:8px auto; display:block;"></canvas>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="linkOut" readonly />
+            <button class="btn" id="btnCopyLink">Хуулах</button>
+          </div>
+          <p id="copyOut" style="color:#15803d; font-size:13px; margin-top:5px; height:18px;"></p>
+        </div>
+        <div class="mini-card">
+          <h3>Сурах бичиггүй сурагчдад — Цахим сурах бичиг</h3>
+          <p style="font-size:14px; margin-bottom:8px;">Номгүй сурагчид доорх цахим эх сурвалжаар орж уншина:</p>
+          <ul style="padding-left:18px; display:grid; gap:8px; font-size:14px;">
+            <li><strong>Цахим сурах бичиг:</strong> <a href="https://medle.mn" target="_blank" rel="noopener">medle.mn</a></li>
+            <li><strong>Боловсролын контент:</strong> <a href="https://econtent.edu.mn" target="_blank" rel="noopener">econtent.edu.mn</a></li>
+            <li><strong>Зөв бичих толь:</strong> <a href="https://toli.gov.mn" target="_blank" rel="noopener">toli.gov.mn</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Ирц (23 сурагч) -->
+    <div class="box" id="sec5">
+      <h2>5. Багшийн ирцийн бүртгэл (23 сурагч)</h2>
+      <div class="stats" id="statsOut"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <input type="text" id="inStudent" placeholder="Сурагчийн овог, нэр бичих..." style="flex:1; min-width:200px;" />
+        <button class="btn-green" id="btnAddStudent">Ирцэд бүртгэх</button>
+        <button class="btn" id="btnAllPresent">Бүгдийг ирсэн болгох</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Сурагчийн нэр</th>
+              <th>Төлөв</th>
+              <th>Тэмдэглэх</th>
+            </tr>
+          </thead>
+          <tbody id="attRowsOut"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const startUrl = window.location.href && window.location.href.startsWith("http")
+        ? window.location.href
+        : "https://tbuynarvijikh-a11y.github.io/tseg-tsegleliin-togtoltsoo/";
+
+      const baseLessons = [
+        {
+          title: "Цэг цэглэлийн үүрэг",
+          sub: "Цэг тэмдэг болон олон цэгийн (...) утга, үүргийг тодорхойлолт, жишээ, сорилтоор судалж, ирц бүртгэх хичээл.",
+          link: startUrl,
+          def: "Цэг цэглэл нь бичгийн хэлэнд өгүүлбэрийн утга санаа, бүтэц, өнгө аяс, түр зогсолтыг зөв илэрхийлэх тэмдгүүдийн тогтолцоо юм. Цэг (.) нь өгүүлбэр төгссөнийг, олон цэг (...) нь санаа тасархай орхигдсон, эшлэлээс хассан эсвэл хүлээлт үүссэнийг заана.",
+          rules: [
+            { t: "1. Өгүүлбэрийн төгсгөл (Цэг .)", d: "Хүүрнэх өгүүлбэрийн төгсгөлд тавина.", e: "Монгол хэл баялаг түүхтэй." },
+            { t: "2. Санаа тасрах (Олон цэг ...)", d: "Үг тасарсан эсвэл санаа дутуу үлдсэн үед тавина.", e: "Би хэлье гэсэн боловч... чадсангүй." },
+            { t: "3. Эшлэлээс хасах (...)", d: "Эшлэлийн дундаас үг хассаныг заана.", e: "«Эрдэм ном бол... гэрэлт зул мөн.»" },
+            { t: "4. Хүлээлт ба түр зогсолт", d: "Анхаарал татаж хүлээлт үүсгэнэ.", e: "Хаалга нээгдтэл... хэн ч байсангүй." }
+          ],
+          examples: [
+            { lbl: "Санаа тасрах", sent: "Тэр над руу хараад: «Уучлаарай<span class='hl'>...</span>» гэв.", desc: "Сэтгэл хөдлөлөөс болж үг тасарч, санаа гүйцээгүй үлдсэнийг олон цэгээр (...) харуулсан." },
+            { lbl: "Эшлэл хасах", sent: "Сурах бичигт: «Монгол бичиг бол<span class='hl'>...</span> соёлын өв мөн.» гэжээ.", desc: "Эшлэлийн дундаас зарим үгийг хассаныг олон цэгээр заасан." },
+            { lbl: "Хүлээлт", sent: "Бид уулын оройд гарахад<span class='hl'>...</span> цэнхэр нуур харагдлаа.", desc: "Дүр зургийг харахын өмнө түр зогсолт хийж хүлээлт үүсгэсэн." }
+          ],
+          quizzes: [
+            { q: "1. Санаа дутуу орхигдсон үед ямар тэмдэг тавих вэ?", opts: ["Олон цэг (...)", "Хаалт ( )", "Зураас (-)"], ans: 0, fb: "Зөв! Санаа тасрах үед олон цэг (...) хэрэглэнэ." },
+            { q: "2. Эшлэлийн дундаас үг хассаныг яаж тэмдэглэдэг вэ?", opts: ["Олон цэг (...)", "Таслал (,)", "Цэгтэй таслал (;)"], ans: 0, fb: "Зөв! Эшлэлээс үг хассаныг олон цэгээр (...) тэмдэглэнэ." },
+            { q: "3. Аль өгүүлбэрт олон цэгийг зөв хэрэглэсэн бэ?", opts: ["Би хэлье гэсэн юм... гэхдээ болъё.", "Чи явах уу...", "Тэр очсон."], ans: 0, fb: "Зөв! Санаагаа түр зогсоож бодлоо өөрчилсөн тохиолдолд олон цэг зөв оржээ." }
+          ]
+        }
+      ];
+
+      const baseStudents = [
+        "Амарбаясгалан Бат-Эрдэнэ", "Анхбаяр Тэмүүлэн", "Баатарцогт Мишээл", "Батболд Номин-Эрдэнэ",
+        "Батжаргал Энхжин", "Батсайхан Төгөлдөр", "Баярсайхан Анужин", "Болдбаатар Эрхэмбаяр",
+        "Ганзориг Хулан", "Гантулга Билгүүн", "Даваадорж Намуун", "Доржсүрэн Мөнх-Оргил",
+        "Жаргалсайхан Сарангоо", "Зоригтбаатар Чингүүн", "Лхагвасүрэн Уянга", "Мөнхбат Хүслэн",
+        "Наранбаатар Энх-Амгалан", "Отгонбаяр Солонго", "Пүрэвдорж Тэмүүжин", "Сүхбаатар Ариунзаяа",
+        "Түвшинбаяр Дөлгөөн", "Ууганбаяр Цэлмэг", "Эрдэнэбат Маргад-Эрдэнэ"
+      ].map((name) => ({ name, status: "present" }));
+
+      let lessons = JSON.parse(localStorage.getItem("mn_web_lessons_v3") || "null") || baseLessons;
+      let students = JSON.parse(localStorage.getItem("mn_web_students_v3") || "null") || baseStudents;
+      let lIdx = 0;
+      let eIdx = 0;
+      let qPick = {};
+
+      function saveData() {
+        localStorage.setItem("mn_web_lessons_v3", JSON.stringify(lessons));
+        localStorage.setItem("mn_web_students_v3", JSON.stringify(students));
+      }
+
+      function paintQr(text) {
+        const c = document.getElementById("qrOut");
+        if (!c) return;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, 140, 140);
+        ctx.fillStyle = "#102036";
+        const eye = (x, y) => {
+          ctx.fillRect(x, y, 28, 28);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(x + 4, y + 4, 20, 20);
+          ctx.fillStyle = "#102036";
+          ctx.fillRect(x + 8, y + 8, 12, 12);
+        };
+        eye(10, 10);
+        eye(102, 10);
+        eye(10, 102);
+        let h = 7;
+        for (let i = 0; i < text.length; i++) h = (h * 37 + text.charCodeAt(i)) % 999983;
+        for (let r = 0; r < 12; r++) {
+          for (let col = 0; col < 12; col++) {
+            const skip = (r < 4 && col < 4) || (r < 4 && col > 7) || (r > 7 && col < 4);
+            if (!skip && ((h + r * 13 + col * 29) % 2 === 0)) {
+              ctx.fillRect(10 + col * 10, 10 + r * 10, 7, 7);
+            }
+          }
+        }
+      }
+
+      function renderPage() {
+        const cur = lessons[lIdx] || lessons[0];
+        document.getElementById("titleOut").textContent = cur.title;
+        document.getElementById("subOut").textContent = cur.sub;
+        document.getElementById("defOut").textContent = cur.def;
+
+        document.getElementById("inTitle").value = cur.title;
+        document.getElementById("inLink").value = cur.link;
+        document.getElementById("inDef").value = cur.def;
+
+        const listBtns = document.getElementById("lessonListBtns");
+        listBtns.innerHTML = "";
+        lessons.forEach((item, idx) => {
+          const b = document.createElement("button");
+          b.className = idx === lIdx ? "btn-gold" : "btn";
+          b.textContent = item.title;
+          b.onclick = () => { lIdx = idx; eIdx = 0; qPick = {}; renderPage(); };
+          listBtns.appendChild(b);
+        });
+
+        const rulesOut = document.getElementById("rulesOut");
+        rulesOut.innerHTML = "";
+        cur.rules.forEach((r) => {
+          const d = document.createElement("div");
+          d.className = "mini-card";
+          d.innerHTML = `<h3>${r.t}</h3><p style="font-size:14px;">${r.d}</p><p style="margin-top:6px; font-style:italic; font-size:13px;">Жишээ: ${r.e}</p>`;
+          rulesOut.appendChild(d);
+        });
+
+        const exBtns = document.getElementById("exBtnsOut");
+        exBtns.innerHTML = "";
+        cur.examples.forEach((ex, idx) => {
+          const b = document.createElement("button");
+          b.className = idx === eIdx ? "btn-gold" : "btn";
+          b.textContent = ex.lbl;
+          b.onclick = () => { eIdx = idx; renderPage(); };
+          exBtns.appendChild(b);
+        });
+        const activeEx = cur.examples[eIdx] || cur.examples[0];
+        if (activeEx) {
+          document.getElementById("exSentOut").innerHTML = activeEx.sent;
+          document.getElementById("exDescOut").innerHTML = "<strong>Тайлбар:</strong> " + activeEx.desc;
+        }
+
+        renderQuizBox();
+        document.getElementById("linkOut").value = cur.link;
+        paintQr(cur.link);
+        renderAttBox();
+      }
+
+      function
